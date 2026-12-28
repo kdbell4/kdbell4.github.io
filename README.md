@@ -24,5 +24,5 @@ Commit the source files and `pnpm-lock.yaml`; `dist/` is ignored by Git. Generat
 
 - `/`: about and featured projects
 - `/projects/`: project index
-- `/ppg-vitals-monitor/`: PPG Vitals Monitor project
+- `/ppg-vitals-monitor/`: PPG Heart-rate Monitor project
 - `/hazard-detector/`: Hazard Detector project

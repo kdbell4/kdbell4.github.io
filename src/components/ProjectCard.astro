@@ -1,12 +1,15 @@
 ---
 // Adapted from as-folio's projects/ProjectCard.astro (MIT; see licenses/as-folio-MIT.txt).
 import type { projects } from '../data/projects';
-interface Props { project: (typeof projects)[number] }
-const { project } = Astro.props;
+interface Props {
+  project: (typeof projects)[number];
+  featured?: boolean;
+}
+const { project, featured = false } = Astro.props;
 ---
-<article class="project-card card hoverable">
+<article class:list={['project-card card hoverable', { 'featured-card': featured }]}>
   <a class="card-image-link" href={project.href} aria-label={`Read ${project.title}`}>
-    <img class="card-img-top" src={project.image} alt={project.imageAlt} width="800" height="450" loading="lazy" />
+    <img class="card-img-top" src={project.image} alt={project.imageAlt} width="800" height="450" loading={featured ? 'eager' : 'lazy'} />
   </a>
   <div class="card-body">
     <p class="project-meta">{project.meta}</p>
@@ -19,3 +22,24 @@ const { project } = Astro.props;
     </div>
   </div>
 </article>
+
+<style>
+  .featured-card .card-img-top {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .featured-card .card-title { font-size: 1.5rem; }
+  .featured-card .card-text { flex: initial; font-size: 1rem; }
+  .featured-card .card-actions { justify-content: flex-start; }
+
+  @media (min-width: 641px) {
+    .featured-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+
+    .featured-card .card-body { justify-content: center; padding: clamp(1.25rem, 4vw, 2rem); }
+    .featured-card .card-img-top { height: 100%; }
+  }
+</style>

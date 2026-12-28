@@ -61,6 +61,23 @@ code, .mono { font-family: var(--font-mono); font-size: .88em; }
 .hero .lede { font-size: 1.22rem; color: var(--ink-2); max-width: 54ch; }
 .hero .lede strong { color: var(--ink); font-weight: 500; }
 
+.project-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+}
+.project-overview { display: grid; gap: 1rem; justify-items: start; }
+.project-hero-photo { margin: 0; }
+.project-hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+@media (max-width: 720px) {
+  .project-hero { grid-template-columns: minmax(0, 1fr); }
+}
+
 .scope {
   position: relative; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px;
   overflow: hidden;

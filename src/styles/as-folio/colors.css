@@ -51,9 +51,9 @@
   --global-hover-text-color: var(--color-white);
   --global-dropdown-hover-bg: var(--color-purple-dark);
   --global-dropdown-hover-text: var(--color-white);
-  --global-footer-bg-color: var(--color-grey-dark);
-  --global-footer-text-color: var(--color-grey-light);
-  --global-footer-link-color: var(--color-white);
+  --global-footer-bg-color: var(--global-bg-color);
+  --global-footer-text-color: var(--global-text-color-light);
+  --global-footer-link-color: var(--global-text-color);
   --global-distill-app-color: var(--color-grey);
   --global-divider-color: rgba(0, 0, 0, 0.1);
   --global-card-bg-color: #f8f9fa;
@@ -92,9 +92,8 @@ html[data-theme='dark'] {
   --global-hover-text-color: var(--color-white);
   --global-dropdown-hover-bg: rgba(38, 152, 186, 0.12);
   --global-dropdown-hover-text: var(--global-text-color);
-  --global-footer-bg-color: var(--color-grey-light);
-  --global-footer-text-color: var(--color-grey-dark);
-  --global-footer-link-color: var(--color-black);
+  --global-footer-text-color: var(--color-grey-light);
+  --global-footer-link-color: var(--color-white);
   --global-distill-app-color: var(--color-grey-light);
   --global-divider-color: #424246;
   --global-card-bg-color: var(--color-grey-900);

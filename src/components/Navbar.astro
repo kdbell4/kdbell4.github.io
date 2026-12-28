@@ -5,7 +5,6 @@ const path = Astro.url.pathname;
 const items = [
     { label: "About", href: "/" },
     { label: "Projects", href: "/projects/" },
-    { label: "Resume", href: "/resume.pdf" },
 ];
 const active = (href: string) =>
     href === "/"
@@ -18,7 +17,7 @@ const active = (href: string) =>
 <nav class="site-navbar" aria-label="Main navigation">
     <div class="page-container navbar-inner">
         <a class="brand" href="/">
-            Kenny Bell
+            Kenneth Bell
         </a>
         <div class="nav-links">
             {items.map((item) => (

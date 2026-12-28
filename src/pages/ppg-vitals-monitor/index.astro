@@ -2,13 +2,16 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/ppg.css';
 import BoardTabs from '../../components/BoardTabs.vue';
+import { ppgProject } from '../../data/projects';
 ---
 
-<BaseLayout title="PPG Vitals Monitor" description="The PPG Vitals Monitor project page.">
+<BaseLayout title={ppgProject.title} description={ppgProject.description} image={ppgProject.image}>
   <div class="wrap case-study">
     <header class="top">
       <a class="label" href="/projects/">← All projects</a>
       <nav aria-label="Sections">
+        <a href="#testing">Testing</a>
+        <a href="#iteration">Design iteration</a>
         <a href="#signal">Analog signal chain</a>
         <a href="#pcb">PCB design</a>
         <a href="#firmware">Firmware &amp; Python</a>
@@ -18,19 +21,48 @@ import BoardTabs from '../../components/BoardTabs.vue';
     </header>
 
     <div class="project-content">
-      <div class="hero">
-        <h1>PPG Vitals Monitor</h1>
-        <p class="lede">
-          A pulse sensor that clips onto your fingertip. Light passes from an LED into a photodiode, and the it detects heartbeat through changes in the intensity of light passing through the finger.
-        </p>
+      <div class="hero project-hero">
+        <div class="project-overview">
+          <p class="label">{ppgProject.meta}</p>
+          <h1>{ppgProject.title}</h1>
+          <p class="lede">
+            A fingertip sensor that estimates heart rate from changes in the light passing through a finger.
+          </p>
+          <p><strong>My role</strong> I designed the analog front end, laid out and soldered the PCB, wrote the Teensy firmware and Python plotting tool, and modeled the enclosure.</p>
+          <a href={`https://github.com/${ppgProject.github}`}>Project files on GitHub ↗</a>
+        </div>
+        <figure class="project-hero-photo">
+          <img src={ppgProject.image} alt={ppgProject.imageAlt} width="1200" height="900" fetchpriority="high" />
+          <figcaption class="caption">The hand-soldered board seated in its matching enclosure.</figcaption>
+        </figure>
       </div>
+
+      <section id="testing" aria-labelledby="testing-heading">
+        <div class="sec-head">
+          <h2 id="testing-heading">Testing and next steps</h2>
+        </div>
+        <div class="prose">
+          <p>I assembled the PCB and checked its fit in the printed housing. The Teensy firmware samples the analog signal at a nominal 250 Hz and streams the ADC readings over USB. The Python tool displays the waveform and estimates BPM from its dominant frequency in the pulse band.</p>
+          <p>My next bench test is to capture a waveform from the assembled sensor with the finger held still, plot ADC counts against time, and compare the BPM estimate with a simultaneous reference reading.</p>
+        </div>
+      </section>
+
+      <section id="iteration" aria-labelledby="iteration-heading">
+        <div class="sec-head">
+          <h2 id="iteration-heading">From breadboard to PCB</h2>
+        </div>
+        <div class="prose">
+          <p>I prototyped the analog circuit on a breadboard before laying out the PCB. In a board revision, I moved the photodiode to a more accessible position. On the assembled board, it sits on the underside so it can face the LED across the finger channel.</p>
+          <p>I checked the fit by seating the assembled PCB in the printed enclosure and confirming that the photodiode faced the opening in the channel.</p>
+        </div>
+      </section>
 
       <section id="signal" aria-labelledby="signal-heading">
         <div class="sec-head">
           <h2 id="signal-heading">Analog signal chain</h2>
         </div>
         <p class="prose">
-          There are three seperate circuits: The sensor circuit with the photodiode, TIA, and filters; the voltage divider, and the LED drive circuit.
+          The analog front end has three parts. The sensor circuit includes the photodiode, transimpedance amplifier, and filters. A buffered voltage divider provides the reference, and a separate circuit drives the LED.
         </p>
         <h3>Sensor Circuit: Photodiode + TIA + filters</h3>
         <p>This is the primary circuit in the project. It is broken up into the following stages:</p>
@@ -143,7 +175,7 @@ if band.any():
           <h2 id="enclosure-heading">3D Enclosure</h2>
         </div>
         <p class="prose">
-          I designed the enclosure in FreeCAD to hold the PCB and keep the LED and photodiode aligned across the finger channel. The L-shaped board sits in a matching bay, while the dark printed housing helps shield the sensor from room light.
+          I designed the enclosure in SolidWorks to hold the PCB and keep the LED and photodiode aligned across the finger channel. The L-shaped board sits in a matching bay, while the dark printed housing helps shield the sensor from room light.
         </p>
 
         <h3>Four printed parts</h3>
@@ -165,10 +197,6 @@ if band.any():
           <figure>
             <img src="/ppg-vitals-monitor/assets/enclosure-empty.webp" alt="Interior of the empty black 3D-printed enclosure, showing the board bay, finger channel, and optical openings" width="1200" height="870" loading="lazy" />
             <figcaption>The empty housing with room for the PCB and optics.</figcaption>
-          </figure>
-          <figure>
-            <img src="/ppg-vitals-monitor/assets/enclosure-board.webp" alt="Assembled L-shaped PCB fitted inside the black printed enclosure" width="1200" height="900" loading="lazy" />
-            <figcaption>The PCB seated in its matching bay.</figcaption>
           </figure>
           <figure>
             <img src="/ppg-vitals-monitor/assets/enclosure-closed.webp" alt="Exterior of the closed black 3D-printed housing with the photodiode visible inside the finger opening" width="1200" height="860" loading="lazy" />

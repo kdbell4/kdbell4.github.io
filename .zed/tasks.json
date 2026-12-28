@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Run portfolio",
+    "command": "npm run dev"
+  },
+  {
+    "label": "Build portfolio",
+    "command": "npm run build"
+  }
+]
