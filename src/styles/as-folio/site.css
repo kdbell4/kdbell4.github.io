@@ -19,6 +19,8 @@ img, video { max-width: 100%; }
 code, pre { font-family: var(--font-mono); }
 code:not(pre code) { background: var(--global-code-bg-color); border-radius: 3px; padding: .1em .3em; }
 .page-container { width: 100%; max-width: 930px; margin-inline: auto; padding-inline: 1rem; }
+.project-page { max-width: 760px; padding-block: 2rem 5rem; }
+.project-page .back-link { font-size: .875rem; }
 .site-navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: var(--navbar-height); border-bottom: 1px solid var(--global-divider-color); background: var(--global-bg-color); }
 .navbar-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 1rem; }
 .brand { color: var(--global-text-color); font-size: 1.125rem; font-weight: 700; white-space: nowrap; }
@@ -56,16 +58,12 @@ code:not(pre code) { background: var(--global-code-bg-color); border-radius: 3px
 .card-actions { display: flex; justify-content: space-between; gap: 1rem; font-size: .8rem; }
 .breadcrumb-nav { margin-bottom: 1.25rem; }
 .breadcrumb-link { font-size: .875rem; font-weight: 500; }
-.case-study { --paper: var(--global-bg-color); --panel: var(--global-card-bg-color); --ink: var(--global-text-color); --ink-2: var(--global-text-color-light); --rule: var(--global-divider-color); --grid: var(--global-divider-color); --font-display: var(--font-sans); --font-body: var(--font-sans); --font-mono: 'Source Code Pro', ui-monospace, monospace; max-width: 930px; padding: 2rem 1rem 5rem; }
+.case-study { --paper: var(--global-bg-color); --panel: var(--global-card-bg-color); --ink: var(--global-text-color); --ink-2: var(--global-text-color-light); --rule: var(--global-divider-color); --grid: var(--global-divider-color); --font-display: var(--font-sans); --font-body: var(--font-sans); --font-mono: 'Source Code Pro', ui-monospace, monospace; }
 .case-study h1, .case-study h2, .case-study h3 { font-family: var(--font-sans); line-height: 1.2; }
 .case-study h1 { font-size: clamp(2rem, 5vw, 3rem); }
-.case-study h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
-.case-study .top { padding-top: 0; }
+.case-study h2 { font-size: 1.5rem; }
 .case-study section { scroll-margin-top: 72px; }
 .case-study a { color: var(--global-theme-color); }
-.case-study .top a { color: var(--global-text-color-light); }
-.case-study .top a:hover { color: var(--global-theme-color); }
 .case-study .sec-head .label { color: var(--global-theme-color); }
-.case-study .hero { padding-top: 3rem; }
 .case-study > footer { margin-top: 4rem; }
 @media (max-width: 640px) { .project-grid { grid-template-columns: 1fr; } .portfolio-page { padding-top: 1.5rem; } }

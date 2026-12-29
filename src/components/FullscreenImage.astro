@@ -1,0 +1,192 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  fullSrc?: string;
+  fetchpriority?: 'high' | 'low' | 'auto';
+  loading?: 'eager' | 'lazy';
+  showHint?: boolean;
+  caption?: string;
+  class?: string;
+}
+
+const { src, alt, width, height, fullSrc = src, fetchpriority, loading, showHint, caption, class: className } = Astro.props;
+const Thumbnail = caption ? 'figure' : 'div';
+---
+
+<fullscreen-image class={className}>
+  <Thumbnail class="image-thumbnail">
+    <a class="image-trigger" href={fullSrc} aria-label={`Enlarge image: ${alt}`}>
+      <img class="image-preview" src={src} alt={alt} width={width} height={height} fetchpriority={fetchpriority} loading={loading} />
+      {showHint && (
+        <span class="image-hint" aria-hidden="true">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M9 2h5v5 M14 2l-5 5 M7 14H2V9 M2 14l5-5" />
+          </svg>
+        </span>
+      )}
+    </a>
+    {caption && <figcaption class="image-caption">{caption}</figcaption>}
+  </Thumbnail>
+  <dialog class="image-viewer" aria-label={alt}>
+    <form method="dialog">
+      <button type="submit" aria-label="Close image viewer" autofocus>
+        <span class="close-icon" aria-hidden="true"></span>
+      </button>
+    </form>
+    <img class="image-full" src={fullSrc} alt={alt} loading="lazy" />
+  </dialog>
+</fullscreen-image>
+
+<script>
+  class FullscreenImage extends HTMLElement {
+    connectedCallback() {
+      const trigger = this.querySelector('a');
+      const dialog = this.querySelector('dialog');
+      if (!trigger || !dialog || typeof dialog.showModal !== 'function') return;
+
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.onclick = (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+            event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+        if (!dialog.open) dialog.showModal();
+      };
+      dialog.onclick = (event) => {
+        if (event.target === dialog) dialog.close();
+      };
+      dialog.onclose = () => trigger.focus({ preventScroll: true });
+    }
+  }
+
+  customElements.define('fullscreen-image', FullscreenImage);
+</script>
+
+<style>
+  fullscreen-image,
+  .image-trigger,
+  .image-preview {
+    display: block;
+  }
+
+  .image-trigger {
+    position: relative;
+    border-radius: 6px;
+    cursor: zoom-in;
+  }
+
+  .image-thumbnail { margin: 0; }
+
+  .image-caption {
+    margin-top: 10px;
+    color: var(--global-text-color-light);
+    font-size: .86rem;
+  }
+
+  .image-hint {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    inset-block-start: .5rem;
+    inset-inline-end: .5rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: rgb(16 17 20 / .55);
+    color: #fff;
+  }
+
+  .image-preview {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :global(html:has(.image-viewer[open])) { overflow: hidden; }
+
+  .image-viewer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 3.5rem 1rem;
+    border: 0;
+    box-sizing: border-box;
+    background: transparent;
+  }
+
+  .image-viewer::backdrop {
+    background: rgb(16 17 20 / .55);
+    backdrop-filter: blur(8px);
+  }
+
+  .image-viewer[open] {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+  }
+
+  .image-viewer form {
+    position: absolute;
+    inset-block-start: .75rem;
+    inset-inline-end: 1rem;
+  }
+
+  .image-viewer button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / .25);
+    border-radius: 50%;
+    background: rgb(16 17 20 / .65);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .image-viewer button:hover { background: rgb(16 17 20 / .9); }
+  .image-viewer button:focus-visible { outline: 2px solid #fff; }
+
+  .close-icon {
+    display: grid;
+    place-items: center;
+  }
+
+  .close-icon::before,
+  .close-icon::after {
+    content: '';
+    grid-area: 1 / 1;
+    width: .95rem;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    transform: rotate(45deg);
+  }
+
+  .close-icon::after { transform: rotate(-45deg); }
+
+  .image-full {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+</style>

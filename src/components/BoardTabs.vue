@@ -1,12 +1,10 @@
 <script setup>
 import { ref } from 'vue';
 
-const views = [
-  { label: 'Layout', src: '/ppg-vitals-monitor/assets/pcb-schematic.png', width: 866, height: 484, alt: 'KiCad layout view showing front copper in red, back copper in blue and the ground pour' },
-  { label: 'Render', src: '/ppg-vitals-monitor/assets/pcb-3d.webp', width: 1200, height: 735, alt: '3D render of the PCB from KiCad' },
-  { label: 'Built', src: '/ppg-vitals-monitor/assets/build-front.webp', width: 1200, height: 860, alt: 'Photo of the fabricated and hand-soldered PCB with the Teensy 4.0, two op-amps and through-hole passives' },
-  { label: 'Back', src: '/ppg-vitals-monitor/assets/build-back.webp', width: 1200, height: 860, alt: 'Photo of the back of the PCB showing the photodiode D1 and solder joints' },
-];
+const props = defineProps({
+  views: { type: Object, required: true },
+});
+const views = Object.entries(props.views).map(([name, view]) => ({ name, ...view }));
 const selected = ref(0);
 
 function onKeydown(event, index) {
@@ -28,7 +26,7 @@ function onKeydown(event, index) {
       </button>
     </div>
     <div id="board-panel" class="board" role="tabpanel" :aria-labelledby="`tab-${selected}`">
-      <img :src="views[selected].src" :alt="views[selected].alt" :width="views[selected].width" :height="views[selected].height" />
+      <slot :name="views[selected].name" />
     </div>
     <p class="caption"><a :href="views[selected].src">Open full-size {{ views[selected].label.toLowerCase() }} image</a></p>
   </div>
