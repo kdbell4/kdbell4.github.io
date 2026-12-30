@@ -19,10 +19,3 @@ pnpm dev
 GitHub Actions builds and publishes `dist/` on every push to `main`, using `.github/workflows/deploy.yml`. Set the repository's **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. You can also trigger deployment manually from the Actions tab.
 
 Commit the source files and `pnpm-lock.yaml`; `dist/` is ignored by Git. Generated website files do not need to be copied into the repository root.
-
-## Pages
-
-- `/`: about and featured projects
-- `/projects/`: project index
-- `/ppg-vitals-monitor/`: PPG Heart-rate Monitor project
-- `/hazard-detector/`: Hazard Detector project

@@ -4,14 +4,19 @@ import ThemeToggle from "./ThemeToggle.astro";
 const path = Astro.url.pathname;
 const items = [
     { label: "About", href: "/" },
-    { label: "Projects", href: "/projects/" },
+    {
+        label: "Projects",
+        href: "/projects/",
+        relatedPaths: ["/ppg-vitals-monitor/", "/hazard-detector/"],
+    },
+    { label: "Open Source", href: "/open-source/" },
 ];
-const active = (href: string) =>
-    href === "/"
+const active = (item: (typeof items)[number]) =>
+    item.href === "/"
         ? path === "/"
-        : path.startsWith("/projects/") ||
-          path.startsWith("/ppg-vitals-monitor/") ||
-          path.startsWith("/hazard-detector/");
+        : [item.href, ...(item.relatedPaths ?? [])].some((prefix) =>
+              path.startsWith(prefix),
+          );
 ---
 
 <nav class="site-navbar" aria-label="Main navigation">
@@ -23,7 +28,7 @@ const active = (href: string) =>
             {items.map((item) => (
                 <a
                     href={item.href}
-                    aria-current={active(item.href) ? "page" : undefined}
+                    aria-current={active(item) ? "page" : undefined}
                 >
                     {item.label}
                 </a>

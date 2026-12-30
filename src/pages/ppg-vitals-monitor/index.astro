@@ -35,6 +35,13 @@ const boardViews = {
         alt: "Back of the PCB showing photodiode D1 and the solder joints",
     },
 };
+
+const ltspiceSchematic = {
+    src: "/ppg-vitals-monitor/assets/ltspice-signal-chain.png",
+    alt: "LTspice schematic showing the transimpedance amplifier, RC low-pass and high-pass filters, and inverting gain stage from input to output",
+    width: 1918,
+    height: 752,
+};
 ---
 
 <BaseLayout
@@ -138,12 +145,9 @@ const boardViews = {
                     showHint
                 />
                 <FullscreenImage
-                    src="/ppg-vitals-monitor/assets/schematic.png"
-                    alt="KiCad circuit schematic showing the LED drive, photodiode amplifier, filters, gain stage, and Teensy 4.0"
-                    width={1168}
-                    height={804}
-                    class="schematic-image"
-                    caption="Circuit schematic in KiCad"
+                    {...ltspiceSchematic}
+                    class="ltspice-image"
+                    caption="Analog signal chain in LTspice"
                     showHint
                 />
             </div>
@@ -155,6 +159,7 @@ const boardViews = {
                 <a href="#pcb">PCB design</a>
                 <a href="#firmware">Firmware &amp; Python</a>
                 <a href="#enclosure">3D enclosure</a>
+                <a href="#components">Components</a>
                 <a href="#references">References</a>
             </nav>
 
@@ -184,6 +189,12 @@ const boardViews = {
                     attenuates high-frequency content, then amplifies the
                     remaining signal for the Teensy.
                 </p>
+                <FullscreenImage
+                    {...ltspiceSchematic}
+                    caption="Analog front-end simulation schematic in LTspice"
+                    loading="lazy"
+                    showHint
+                />
                 <ol class="prose">
                     <li>
                         <strong>Current-to-voltage conversion.</strong> An
@@ -473,6 +484,36 @@ if band.any():
                 </div>
             </section>
 
+            <section id="components" aria-labelledby="components-heading">
+                <div class="sec-head">
+                    <h2 id="components-heading">Components</h2>
+                </div>
+                <ul class="components-list">
+                    <li>
+                        <strong>TSAL6200 infrared LED.</strong> Shines infrared
+                        light through the fingertip.
+                    </li>
+                    <li>
+                        <strong>BPW34 photodiode.</strong> Converts the
+                        transmitted light into a small current.
+                    </li>
+                    <li>
+                        <strong>MCP6002 op-amps.</strong> Convert the photodiode
+                        current to a voltage, amplify the pulse signal, and
+                        buffer the mid-supply reference.
+                    </li>
+                    <li>
+                        <strong>Resistors and capacitors.</strong> Set the
+                        amplifier gain and filter cutoffs, and help establish
+                        the bias reference.
+                    </li>
+                    <li>
+                        <strong>Teensy 4.0.</strong> Samples the conditioned
+                        voltage and streams ADC readings over USB.
+                    </li>
+                </ul>
+            </section>
+
             <section id="references" aria-labelledby="references-heading">
                 <div class="sec-head">
                     <h2 id="references-heading">References</h2>
@@ -524,6 +565,15 @@ if band.any():
     }
     #software-replay {
         scroll-margin-top: 72px;
+    }
+
+    .components-list {
+        margin: 0;
+        padding-inline-start: 1.5rem;
+    }
+
+    .components-list li + li {
+        margin-top: 0.5rem;
     }
 
     .project-content {
@@ -579,9 +629,9 @@ if band.any():
         background: #031121;
     }
 
-    .project-gallery :global(.schematic-image .image-preview) {
+    .project-gallery :global(.ltspice-image .image-preview) {
         object-fit: contain;
-        background: #fff;
+        background: #bbb;
     }
 
     .project-summary {

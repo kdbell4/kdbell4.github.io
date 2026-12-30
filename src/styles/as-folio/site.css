@@ -67,3 +67,9 @@ code:not(pre code) { background: var(--global-code-bg-color); border-radius: 3px
 .case-study .sec-head .label { color: var(--global-theme-color); }
 .case-study > footer { margin-top: 4rem; }
 @media (max-width: 640px) { .project-grid { grid-template-columns: 1fr; } .portfolio-page { padding-top: 1.5rem; } }
+@media (max-width: 420px) {
+  .navbar-inner { gap: .35rem; padding-inline: .5rem; }
+  .brand { font-size: 1rem; }
+  .nav-links { gap: 0; }
+  .nav-links > a { padding-inline: .35rem; white-space: nowrap; }
+}
