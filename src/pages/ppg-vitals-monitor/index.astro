@@ -6,661 +6,578 @@ import FullscreenImage from "../../components/FullscreenImage.astro";
 import { ppgProject } from "../../data/projects";
 
 const boardViews = {
-    layout: {
-        label: "Layout",
-        src: "/ppg-vitals-monitor/assets/pcb-schematic.png",
-        width: 866,
-        height: 484,
-        alt: "KiCad layout showing the front copper in red, back copper in blue, and ground pour",
-    },
-    render: {
-        label: "Render",
-        src: "/ppg-vitals-monitor/assets/pcb-3d.webp",
-        width: 1200,
-        height: 735,
-        alt: "3D render of the PCB from KiCad",
-    },
-    built: {
-        label: "Built",
-        src: "/ppg-vitals-monitor/assets/build-front.webp",
-        width: 1200,
-        height: 860,
-        alt: "Hand-soldered PCB with a Teensy 4.0, two op-amps, and through-hole passives",
-    },
+  layout: {
+    label: "Layout",
+    src: "/ppg-vitals-monitor/assets/pcb-schematic.png",
+    width: 866,
+    height: 484,
+    alt: "KiCad layout showing the front copper in red, back copper in blue, and ground pour",
+  },
+  schematic: {
+    label: "Schematic",
+    src: "/ppg-vitals-monitor/assets/schematic.png",
+    width: 1168,
+    height: 804,
+    alt: "KiCad schematic showing the LED drive, BPW34 photodiode and transimpedance amplifier, low-pass and high-pass filters, inverting amplifier, mid-supply reference, and Teensy 4.0",
+  },
+  render: {
+    label: "Render",
+    src: "/ppg-vitals-monitor/assets/pcb-3d.webp",
+    width: 1200,
+    height: 735,
+    alt: "3D render of the PCB from KiCad",
+  },
+  built: {
+    label: "Built",
+    src: "/ppg-vitals-monitor/assets/build-front.webp",
+    width: 1200,
+    height: 860,
+    alt: "Hand-soldered PCB with a Teensy 4.0, two op-amps, and through-hole passives",
+  },
 };
 
 const ltspiceSchematic = {
-    src: "/ppg-vitals-monitor/assets/ltspice-signal-chain.png",
-    alt: "LTspice schematic showing the transimpedance amplifier, RC low-pass and high-pass filters, and inverting gain stage from input to output",
-    width: 1918,
-    height: 752,
+  src: "/ppg-vitals-monitor/assets/ltspice-signal-chain.png",
+  alt: "LTspice schematic showing the transimpedance amplifier, RC low-pass and high-pass filters, and inverting gain stage from input to output",
+  width: 1918,
+  height: 752,
 };
 ---
 
 <BaseLayout
-    title={ppgProject.title}
-    description={ppgProject.description}
-    image={ppgProject.image}
+  title={ppgProject.title}
+  description={ppgProject.description}
+  image={ppgProject.image}
 >
-    <article class="page-container project-page case-study">
-        <a class="back-link" href="/projects/">
-            ← All projects
-        </a>
-        <div class="project-content">
-            <header class="project-intro">
-                <div class="project-overview">
-                    <p class="label">
-                        {ppgProject.meta} &emsp;|&emsp; Independent Project
-                    </p>
-                    <h1>{ppgProject.title}</h1>
-                    <a href={`https://github.com/${ppgProject.github}`}>
-                        Project files on GitHub ↗
-                    </a>
-                    <p class="lede">
-                        I built a fingertip sensor designed to estimate heart
-                        rate by measuring how much infrared light passes through
-                        a finger. This technique is called photoplethysmography
-                        (PPG) and is the same technology used by fingertip pulse
-                        oximeters.
-                    </p>
-                </div>
-            </header>
-
-            <section class="project-summary" aria-label="Project summary">
-                <div>
-                    <h2>How I built it</h2>
-                    <ul>
-                        <li>
-                            <strong>Analog circuit design.</strong> I used{" "}
-                            <strong>LTspice</strong> to model how the circuit
-                            converts photodiode current to a voltage, filters
-                            it, and boosts the small pulse signal.
-                        </li>
-                        <li>
-                            <strong>PCB layout and assembly.</strong> I took the
-                            breadboard circuit to a two-layer board in{" "}
-                            <strong>KiCad</strong>, kept the photodiode trace
-                            short, and soldered the components by hand.
-                        </li>
-                        <li>
-                            <strong>Mechanical design.</strong> I modeled the
-                            enclosure in <strong>SolidWorks</strong> and
-                            3D-printed it to hold the LED and photodiode on
-                            opposite sides of the fingertip.
-                        </li>
-                        <li>
-                            <strong>Python test tool.</strong> I built a live
-                            plotter with <strong>NumPy</strong> and{" "}
-                            <strong>Matplotlib</strong> to inspect incoming
-                            samples in both the time and frequency domains.
-                        </li>
-                    </ul>
-                </div>
-                <div>
-                    <h2>How it works</h2>
-                    <ul>
-                        <li>
-                            <strong>Embedded C++.</strong> I programmed the{" "}
-                            <strong>Teensy 4.0</strong> to sample the
-                            conditioned signal at a nominal 250 Hz and stream
-                            raw ADC counts over USB.
-                        </li>
-                        <li>
-                            <strong>Heart-rate estimation.</strong> The software
-                            computes an FFT, finds the strongest peak in the
-                            pulse band, and converts that frequency to BPM.
-                        </li>
-                        <li>
-                            <strong>Bench debugging.</strong> I used a{" "}
-                            <strong>function generator</strong>,{" "}
-                            <strong>oscilloscope</strong>, and{" "}
-                            <strong>multimeter</strong> to troubleshoot the
-                            assembled board.
-                        </li>
-                    </ul>
-                </div>
-            </section>
-
-            <div class="project-gallery">
-                <FullscreenImage
-                    {...boardViews.layout}
-                    class="layout-image"
-                    caption="PCB layout in KiCad"
-                    showHint
-                />
-                <FullscreenImage
-                    src={ppgProject.image}
-                    alt={ppgProject.imageAlt}
-                    width={1200}
-                    height={900}
-                    fetchpriority="high"
-                    caption="Assembled board in its printed enclosure"
-                    showHint
-                />
-                <FullscreenImage
-                    {...ltspiceSchematic}
-                    class="ltspice-image"
-                    caption="Analog signal chain in LTspice"
-                    showHint
-                />
-            </div>
-
-            <nav class="section-nav" aria-label="Sections">
-                <a href="#testing">Testing</a>
-                <a href="#iteration">Design iteration</a>
-                <a href="#signal">Analog signal chain</a>
-                <a href="#pcb">PCB design</a>
-                <a href="#firmware">Firmware &amp; Python</a>
-                <a href="#enclosure">3D enclosure</a>
-                <a href="#components">Components</a>
-                <a href="#references">References</a>
-            </nav>
-
-            <section id="iteration" aria-labelledby="iteration-heading">
-                <div class="sec-head">
-                    <h2 id="iteration-heading">From breadboard to PCB</h2>
-                </div>
-                <div class="prose">
-                    <p>
-                        I started with a breadboard prototype of the analog
-                        front end, then moved the circuit to a two-layer PCB in
-                        KiCad. I revised the photodiode placement for assembly
-                        access. On the built board, it mounts on the underside
-                        and faces the LED across the finger channel.
-                    </p>
-                </div>
-            </section>
-
-            <section id="signal" aria-labelledby="signal-heading">
-                <div class="sec-head">
-                    <h2 id="signal-heading">Analog signal chain</h2>
-                </div>
-                <p class="prose">
-                    The infrared LED shines through the fingertip onto a BPW34
-                    photodiode. The analog front end converts the photodiode
-                    current to a voltage, filters out slow baseline changes and
-                    attenuates high-frequency content, then amplifies the
-                    remaining signal for the Teensy.
-                </p>
-                <FullscreenImage
-                    {...ltspiceSchematic}
-                    caption="Analog front-end simulation schematic in LTspice"
-                    loading="lazy"
-                    showHint
-                />
-                <ol class="prose">
-                    <li>
-                        <strong>Current-to-voltage conversion.</strong> An
-                        MCP6002 transimpedance amplifier uses a 10 kΩ feedback
-                        resistor and a 22 pF feedback capacitor. The transient
-                        simulation models the photodiode as a 100 µA DC current
-                        with a 1 µA sinusoidal variation.
-                    </li>
-                    <li>
-                        <strong>Low-pass filter.</strong> A 330 Ω resistor and a
-                        10 µF capacitor set a nominal cutoff of about 48 Hz,
-                        calculated from the component values.
-                    </li>
-                    <li>
-                        <strong>High-pass filter.</strong> A 100 µF capacitor
-                        and a 5 kΩ resistor set a nominal cutoff of about 0.32
-                        Hz from the RC pair. This stage attenuates the baseline
-                        before the final gain stage.
-                    </li>
-                    <li>
-                        <strong>Voltage gain.</strong> A second MCP6002 stage
-                        uses a 2 kΩ input resistor and a 100 kΩ feedback
-                        resistor for a nominal gain of −50 V/V. The Teensy
-                        samples this output on A0.
-                    </li>
-                </ol>
-
-                <h3>LED drive and bias reference</h3>
-                <div class="prose">
-                    <p>
-                        A series resistor limits current through the TSAL6200
-                        infrared LED. Two 10 kΩ resistors divide the 3.3 V
-                        supply, and an op-amp voltage follower buffers the 1.65
-                        V midpoint used to bias the signal chain.
-                    </p>
-                    <p>
-                        I simulated the front end and captured the schematic in
-                        KiCad for PCB layout.
-                    </p>
-                </div>
-                <figure class="schematic">
-                    <div class="sheet">
-                        <FullscreenImage
-                            src="/ppg-vitals-monitor/assets/schematic.png"
-                            alt="KiCad schematic showing the LED drive, BPW34 photodiode and transimpedance amplifier, low-pass and high-pass filters, inverting amplifier, mid-supply reference, and Teensy 4.0"
-                            width={1168}
-                            height={804}
-                            loading="lazy"
-                        />
-                    </div>
-                    <figcaption class="caption">
-                        <a href="/ppg-vitals-monitor/assets/schematic.png">
-                            Open the full-size KiCad schematic
-                        </a>
-                    </figcaption>
-                </figure>
-            </section>
-
-            <section id="pcb" aria-labelledby="pcb-heading">
-                <div class="sec-head">
-                    <h2 id="pcb-heading">PCB design</h2>
-                </div>
-                <p class="prose">
-                    After drawing the schematic, I laid out a two-layer PCB in
-                    KiCad. The board has an L-shaped outline to fit inside the
-                    enclosure, with the Teensy 4.0 and voltage reference on one
-                    end and the analog signal chain across the other.
-                </p>
-
-                <h3>Layout and routing</h3>
-                <p class="prose">
-                    I placed the photodiode close to the transimpedance
-                    amplifier to keep the low-current input trace short and
-                    limit noise pickup. I used a ground copper pour around the
-                    routed traces and chose through-hole passives, DIP op-amps,
-                    and Teensy headers for hand assembly.
-                </p>
-                <BoardTabs client:load views={boardViews}>
-                    <FullscreenImage
-                        slot="layout"
-                        {...boardViews.layout}
-                        loading="lazy"
-                    />
-                    <FullscreenImage
-                        slot="render"
-                        {...boardViews.render}
-                        loading="lazy"
-                    />
-                    <FullscreenImage
-                        slot="built"
-                        {...boardViews.built}
-                        loading="lazy"
-                    />
-                </BoardTabs>
-
-                <h3>From the layout to the built board</h3>
-                <p class="prose">
-                    I checked component placement in KiCad's 3D view before
-                    ordering the board and soldering it by hand.
-                </p>
-            </section>
-
-            <section id="firmware" aria-labelledby="firmware-heading">
-                <div class="sec-head">
-                    <h2 id="firmware-heading">Firmware and Python</h2>
-                </div>
-                <p class="prose">
-                    The Teensy 4.0 reads the amplified sensor signal and sends
-                    each ADC sample to a computer over USB serial. A Python
-                    script then shows the live waveform and its frequency
-                    spectrum, making it easier to check the signal and estimate
-                    heart rate.
-                </p>
-
-                <div class="two">
-                    <div class="code-panel">
-                        <h3>Sampling on the Teensy</h3>
-                        <p>
-                            The firmware targets 250 samples per second on A0,
-                            with one raw ADC count per line over USB serial.
-                            Subtracting the 4 ms sample period from the timer
-                            carries any overshoot into the next iteration and
-                            limits accumulated timing drift.
-                        </p>
-                        <div>
-                            <p class="file">
-                                ppg_firmware/src/main.cpp · PlatformIO / Arduino
-                            </p>
-                            <pre><code>if (sinceLastSample &gt;= SAMPLE_PERIOD_US) &#123;
-  sinceLastSample -= SAMPLE_PERIOD_US;
-
-  int sample = analogRead(PPG_SIGNAL_PIN);
-  Serial.println(sample);
-&#125;</code></pre>
-                        </div>
-                    </div>
-
-                    <div class="code-panel">
-                        <h3>Plotting and heart-rate estimate</h3>
-                        <p>
-                            The Python tool plots the raw samples and estimates
-                            their rate from serial arrival times. For the FFT,
-                            it removes the mean and applies a Hann window. It
-                            converts the strongest bin in its 0.5–3.5 Hz search
-                            band to BPM by multiplying by 60. Motion or noise
-                            can dominate that band too.
-                        </p>
-                        <div>
-                            <p class="file">
-                                ppg_firmware/tools/live_plot.py · NumPy /
-                                Matplotlib / pyserial
-                            </p>
-                            <pre><code>detrended = np.array(sample_values) - np.mean(sample_values)
-windowed = detrended * np.hanning(len(detrended))
-mag = np.abs(np.fft.rfft(windowed))
-freqs = np.fft.rfftfreq(len(windowed), d=1 / fs)
-
-band = (freqs &gt;= HR_BAND_HZ[0]) &amp; (freqs &lt;= HR_BAND_HZ[1])
-if band.any():
-    peak_freq = freqs[band][np.argmax(mag[band])]</code></pre>
-                        </div>
-                    </div>
-                </div>
-                <div id="software-replay" class="prose">
-                    <h3>Try the plotter with a recorded signal</h3>
-                    <p>
-                        <code>replay_ppg.py</code> streams the repository's
-                        example PPG recording through a virtual serial port
-                        using the same one-count-per-line format. On Linux or
-                        macOS, run the setup and replay commands from the
-                        project repository. Open another terminal in the same
-                        directory to launch the plotter, replacing{" "}
-                        <code>PORT</code> with the path printed by the replay
-                        script.
-                    </p>
-                </div>
-                <pre><code>python3 -m venv .venv
-.venv/bin/python -m pip install -r ppg_firmware/tools/requirements.txt
-.venv/bin/python ppg_firmware/tools/replay_ppg.py ppg_firmware/tools/sample_data/bidmc_01_Signals.csv</code></pre>
-                <pre><code>.venv/bin/python ppg_firmware/tools/live_plot.py --port PORT</code></pre>
-            </section>
-
-            <section id="enclosure" aria-labelledby="enclosure-heading">
-                <div class="sec-head">
-                    <h2 id="enclosure-heading">3D-printed enclosure</h2>
-                </div>
-                <p class="prose">
-                    I designed the enclosure to hold the PCB and align the LED
-                    and photodiode across the finger channel. The L-shaped board
-                    sits in a matching bay, and the dark housing is intended to
-                    reduce room light reaching the sensor.
-                </p>
-
-                <h3>Four printed parts</h3>
-                <p class="prose">
-                    The housing is split into a main body, a removable cover,
-                    and separate holders for the LED and photodiode. Keeping the
-                    optics in their own pieces made it possible to position them
-                    on opposite sides of the finger.
-                </p>
-                <div class="partlist">
-                    <div>
-                        <b>Main body</b>
-                        <span>Finger channel and PCB bay.</span>
-                    </div>
-                    <div>
-                        <b>Enclosure cover</b>
-                        <span>Closes the housing with corner screws.</span>
-                    </div>
-                    <div>
-                        <b>LED holder</b>
-                        <span>Positions the emitter above the fingertip.</span>
-                    </div>
-                    <div>
-                        <b>Photodiode cover</b>
-                        <span>Seats the sensor opposite the LED.</span>
-                    </div>
-                </div>
-
-                <h3>Printed and assembled</h3>
-                <div class="photos">
-                    <figure>
-                        <FullscreenImage
-                            src="/ppg-vitals-monitor/assets/enclosure-empty.webp"
-                            alt="Interior of the empty black 3D-printed enclosure, showing the board bay, finger channel, and optical openings"
-                            width={1200}
-                            height={870}
-                            loading="lazy"
-                        />
-                        <figcaption>
-                            The empty housing with room for the PCB and optics.
-                        </figcaption>
-                    </figure>
-                    <figure>
-                        <FullscreenImage
-                            src="/ppg-vitals-monitor/assets/enclosure-closed.webp"
-                            alt="Exterior of the closed black 3D-printed housing with the photodiode visible inside the finger opening"
-                            width={1200}
-                            height={860}
-                            loading="lazy"
-                        />
-                        <figcaption>
-                            The closed housing, with the photodiode visible
-                            through the finger opening.
-                        </figcaption>
-                    </figure>
-                </div>
-
-                <h3>Finger channel details</h3>
-                <p class="prose">
-                    I added felt inside the finger channel to give the fingertip
-                    a softer surface to rest against. These close-ups show the
-                    channel before and after fitting its cover.
-                </p>
-                <div class="photos">
-                    <figure>
-                        <FullscreenImage
-                            src="/ppg-vitals-monitor/assets/enclosure-felt-uncovered.webp"
-                            alt="Uncovered finger channel in the black printed enclosure, with felt lining the inside and the sensor visible at the bottom"
-                            width={1200}
-                            height={1600}
-                            loading="lazy"
-                        />
-                        <figcaption>
-                            The uncovered channel, lined with felt for a softer
-                            contact surface.
-                        </figcaption>
-                    </figure>
-                    <figure class="finger-cover">
-                        <FullscreenImage
-                            src="/ppg-vitals-monitor/assets/enclosure-finger-cover.webp"
-                            alt="Black printed finger channel with its cover fitted and component wires extending from the top"
-                            width={1200}
-                            height={1600}
-                            loading="lazy"
-                        />
-                        <figcaption>
-                            The finger channel with its cover fitted.
-                        </figcaption>
-                    </figure>
-                </div>
-            </section>
-
-            <section id="components" aria-labelledby="components-heading">
-                <div class="sec-head">
-                    <h2 id="components-heading">Components</h2>
-                </div>
-                <ul class="components-list">
-                    <li>
-                        <strong>TSAL6200 infrared LED.</strong> Shines infrared
-                        light through the fingertip.
-                    </li>
-                    <li>
-                        <strong>BPW34 photodiode.</strong> Converts the
-                        transmitted light into a small current.
-                    </li>
-                    <li>
-                        <strong>MCP6002 op-amps.</strong> Convert the photodiode
-                        current to a voltage, amplify the pulse signal, and
-                        buffer the mid-supply reference.
-                    </li>
-                    <li>
-                        <strong>Resistors and capacitors.</strong> Set the
-                        amplifier gain and filter cutoffs, and help establish
-                        the bias reference.
-                    </li>
-                    <li>
-                        <strong>Teensy 4.0.</strong> Samples the conditioned
-                        voltage and streams ADC readings over USB.
-                    </li>
-                </ul>
-            </section>
-
-            <section id="references" aria-labelledby="references-heading">
-                <div class="sec-head">
-                    <h2 id="references-heading">References</h2>
-                </div>
-                <ol class="refs">
-                    <li>
-                        Allen, J. (2007). Photoplethysmography and its
-                        application in clinical physiological measurement.{" "}
-                        <i>Physiological Measurement</i>, <i>28</i>(3), R1.{" "}
-                        <a href="https://doi.org/10.1088/0967-3334/28/3/R01">
-                            https://doi.org/10.1088/0967-3334/28/3/R01
-                        </a>
-                    </li>
-                    <li>
-                        Appel, A., &amp; Theart, R. P. (2025). Investigating the
-                        design of a photoplethysmography device for vital sign
-                        monitoring. <i>Sensors</i>, <i>25</i>(6), 1875.{" "}
-                        <a href="https://doi.org/10.3390/s25061875">
-                            https://doi.org/10.3390/s25061875
-                        </a>
-                    </li>
-                    <li>
-                        Texas Instruments. (2008).{" "}
-                        <i>
-                            AN-1803 design considerations for a transimpedance
-                            amplifier
-                        </i>{" "}
-                        (Application Report SNOA515A).{" "}
-                        <a href="https://www.ti.com/lit/an/snoa515a/snoa515a.pdf">
-                            https://www.ti.com/lit/an/snoa515a/snoa515a.pdf
-                        </a>
-                    </li>
-                </ol>
-            </section>
+  <article class="page-container project-page case-study">
+    <a class="back-link" href="/projects/">
+      ← All projects
+    </a>
+    <div class="project-content">
+      <header class="project-intro">
+        <div class="project-overview">
+          <p class="label">
+            {ppgProject.meta} &emsp;|&emsp; Independent Project
+          </p>
+          <h1>{ppgProject.title}</h1>
+          <a href={`https://github.com/${ppgProject.github}`}>
+            Project files on GitHub ↗
+          </a>
+          <p class="lede">
+            I built a fingertip sensor designed to estimate heart rate by
+            measuring how much infrared light passes through a finger. This
+            technique is called photoplethysmography (PPG) and is the same
+            technology used by fingertip pulse oximeters.
+          </p>
         </div>
-    </article>
+      </header>
+
+      <section class="project-summary" aria-label="Project summary">
+        <h2>What I did</h2>
+        <ul>
+          <li>
+            Used <b>LTSpice</b> to design, simulate, and debug an analog circuit
+            containing RC filters and op-amp filters.
+          </li>
+          <li>
+            Designed a two-layer PCB in <b>KiCad</b> to connect my circuit to
+            the photodiode. I hand-soldered the components onto the board, then
+            debugged it with a <b>function generator</b>, <b>oscilloscope</b>,
+            and a <b>multimeter</b>
+          </li>
+          <li>
+            Programmed the Teensy 4.0 microcontroller with <b>embedded C++</b>{" "}
+            to stream raw ADC counts over USB.
+          </li>
+          <li>
+            Developed a <b>Python</b> (NumPy + Matplotlib) tool to display the
+            waveform of the sensor signal in the time domain and the frequency
+            domain with <b>FFT</b>, and used the fourier transform to calculate
+            the heart rate.
+          </li>
+          <li>
+            Modeled an enclosure in <strong>SolidWorks</strong> and 3D-printed
+            it to hold the LED and photodiode in alignment across the fingertip.
+          </li>
+        </ul>
+      </section>
+
+      <div class="project-gallery">
+        <FullscreenImage
+          {...boardViews.layout}
+          class="layout-image"
+          caption="PCB layout in KiCad"
+          showHint
+        />
+        <FullscreenImage
+          src={ppgProject.image}
+          alt={ppgProject.imageAlt}
+          width={1200}
+          height={900}
+          fetchpriority="high"
+          caption="Assembled board in its printed enclosure"
+          showHint
+        />
+        <FullscreenImage
+          {...ltspiceSchematic}
+          class="ltspice-image"
+          caption="Analog signal chain in LTspice"
+          showHint
+        />
+      </div>
+
+      <nav class="section-nav" aria-label="Sections">
+        <a href="#testing">Testing</a>
+        <a href="#iteration">Design iteration</a>
+        <a href="#signal">Analog signal chain</a>
+        <a href="#pcb">PCB design</a>
+        <a href="#firmware">Firmware &amp; Python</a>
+        <a href="#enclosure">3D enclosure</a>
+        <a href="#components">Components</a>
+        <a href="#references">References</a>
+      </nav>
+
+      <section id="iteration" aria-labelledby="iteration-heading">
+        <div class="sec-head">
+          <h2 id="iteration-heading">From breadboard to PCB</h2>
+        </div>
+        <div class="prose">
+          <p>
+            I started with a breadboard prototype of the analog front end, then
+            moved the circuit to a two-layer PCB in KiCad. I revised the
+            photodiode placement for assembly access. On the built board, it
+            mounts on the underside and faces the LED across the finger channel.
+          </p>
+        </div>
+      </section>
+
+      <section id="signal" aria-labelledby="signal-heading">
+        <div class="sec-head">
+          <h2 id="signal-heading">Analog signal chain</h2>
+        </div>
+        <p class="prose">
+          The infrared LED shines through the fingertip onto a BPW34 photodiode.
+          The analog front end converts the photodiode current to a voltage,
+          filters out slow baseline changes and attenuates high-frequency
+          content, then amplifies the remaining signal for the Teensy.
+        </p>
+        <FullscreenImage
+          {...ltspiceSchematic}
+          caption="Analog front-end simulation schematic in LTspice"
+          loading="lazy"
+          showHint
+        />
+        <ol class="prose">
+          <li>
+            <strong>Current-to-voltage conversion.</strong> An MCP6002
+            transimpedance amplifier uses a 10 kΩ feedback resistor and a 22 pF
+            feedback capacitor. The transient simulation models the photodiode
+            as a 100 µA DC current with a 1 µA sinusoidal variation.
+          </li>
+          <li>
+            <strong>Low-pass filter.</strong> A 330 Ω resistor and a 10 µF
+            capacitor set a nominal cutoff of about 48 Hz, calculated from the
+            component values.
+          </li>
+          <li>
+            <strong>High-pass filter.</strong> A 100 µF capacitor and a 5 kΩ
+            resistor set a nominal cutoff of about 0.32 Hz from the RC pair.
+            This stage attenuates the baseline before the final gain stage.
+          </li>
+          <li>
+            <strong>Voltage gain.</strong> A second MCP6002 stage uses a 2 kΩ
+            input resistor and a 100 kΩ feedback resistor for a nominal gain of
+            −50 V/V. The Teensy samples this output on A0.
+          </li>
+        </ol>
+
+        <h3>LED drive and bias reference</h3>
+        <div class="prose">
+          <p>
+            A series resistor limits current through the TSAL6200 infrared LED.
+            Two 10 kΩ resistors divide the 3.3 V supply, and an op-amp voltage
+            follower buffers the 1.65 V midpoint used to bias the signal chain.
+          </p>
+          <p>
+            I simulated the front end and captured the schematic in KiCad for
+            PCB layout.
+          </p>
+        </div>
+        <figure class="schematic">
+          <div class="sheet">
+            <FullscreenImage {...boardViews.schematic} loading="lazy" />
+          </div>
+        </figure>
+      </section>
+
+      <section id="pcb" aria-labelledby="pcb-heading">
+        <div class="sec-head">
+          <h2 id="pcb-heading">PCB design</h2>
+        </div>
+        <p class="prose">
+          After drawing the schematic, I laid out a two-layer PCB in KiCad. The
+          board has an L-shaped outline to fit inside the enclosure, with the
+          Teensy 4.0 and voltage reference on one end and the analog signal
+          chain across the other.
+        </p>
+
+        <h3>Layout and routing</h3>
+        <p class="prose">
+          I placed the photodiode close to the transimpedance amplifier to keep
+          the low-current input trace short and limit noise pickup. I used a
+          ground copper pour around the routed traces and chose through-hole
+          passives, DIP op-amps, and Teensy headers for hand assembly.
+        </p>
+        <BoardTabs client:load views={boardViews}>
+          <FullscreenImage
+            slot="layout"
+            {...boardViews.layout}
+            loading="lazy"
+          />
+          <FullscreenImage
+            slot="schematic"
+            {...boardViews.schematic}
+            loading="lazy"
+          />
+          <FullscreenImage
+            slot="render"
+            {...boardViews.render}
+            loading="lazy"
+          />
+          <FullscreenImage slot="built" {...boardViews.built} loading="lazy" />
+        </BoardTabs>
+
+        <h3>From the layout to the built board</h3>
+        <p class="prose">
+          I checked component placement in KiCad's 3D view before ordering the
+          board and soldering it by hand.
+        </p>
+      </section>
+
+      <section id="firmware" aria-labelledby="firmware-heading">
+        <div class="sec-head">
+          <h2 id="firmware-heading">Firmware and Python</h2>
+        </div>
+        <p class="prose">
+          The Teensy 4.0 reads the amplified sensor signal and sends each ADC
+          sample to a computer over USB serial. A Python script then shows the
+          live waveform and its frequency spectrum, making it easier to check
+          the signal and estimate heart rate.
+        </p>
+
+        <div class="two">
+          <div class="code-panel">
+            <h3>Sampling on the Teensy</h3>
+            <p>
+              The firmware targets 250 samples per second on A0, with one raw
+              ADC count per line over USB serial. Subtracting the 4 ms sample
+              period from the timer carries any overshoot into the next
+              iteration and limits accumulated timing drift.
+            </p>
+          </div>
+
+          <div class="code-panel">
+            <h3>Plotting and heart-rate estimate</h3>
+            <p>
+              The Python tool plots the raw samples and estimates their rate
+              from serial arrival times. For the FFT, it removes the mean and
+              applies a Hann window. It converts the strongest bin in its
+              0.5–3.5 Hz search band to BPM by multiplying by 60. Motion or
+              noise can dominate that band too.
+            </p>
+          </div>
+        </div>
+        <div id="software-replay" class="prose">
+          <h3>Try the plotter with a recorded signal</h3>
+          <p>
+            <code>replay_ppg.py</code> streams the repository's example PPG
+            recording through a virtual serial port using the same
+            one-count-per-line format. On Linux or macOS, start the plotter in a
+            second terminal using the port path printed by the replay script.
+          </p>
+        </div>
+      </section>
+
+      <section id="enclosure" aria-labelledby="enclosure-heading">
+        <div class="sec-head">
+          <h2 id="enclosure-heading">3D-printed enclosure</h2>
+        </div>
+        <p class="prose">
+          I designed the enclosure to hold the PCB and align the LED and
+          photodiode across the finger channel. The L-shaped board sits in a
+          matching bay, and the dark housing is intended to reduce room light
+          reaching the sensor.
+        </p>
+
+        <h3>Four printed parts</h3>
+        <p class="prose">
+          The housing is split into a main body, a removable cover, and separate
+          holders for the LED and photodiode. Keeping the optics in their own
+          pieces made it possible to position them on opposite sides of the
+          finger.
+        </p>
+        <div class="partlist">
+          <div>
+            <b>Main body</b>
+            <span>Finger channel and PCB bay.</span>
+          </div>
+          <div>
+            <b>Enclosure cover</b>
+            <span>Closes the housing with corner screws.</span>
+          </div>
+          <div>
+            <b>LED holder</b>
+            <span>Positions the emitter above the fingertip.</span>
+          </div>
+          <div>
+            <b>Photodiode cover</b>
+            <span>Seats the sensor opposite the LED.</span>
+          </div>
+        </div>
+
+        <h3>Printed and assembled</h3>
+        <div class="photos">
+          <figure>
+            <FullscreenImage
+              src="/ppg-vitals-monitor/assets/enclosure-empty.webp"
+              alt="Interior of the empty black 3D-printed enclosure, showing the board bay, finger channel, and optical openings"
+              width={1200}
+              height={870}
+              loading="lazy"
+            />
+            <figcaption>
+              The empty housing with room for the PCB and optics.
+            </figcaption>
+          </figure>
+          <figure>
+            <FullscreenImage
+              src="/ppg-vitals-monitor/assets/enclosure-closed.webp"
+              alt="Exterior of the closed black 3D-printed housing with the photodiode visible inside the finger opening"
+              width={1200}
+              height={860}
+              loading="lazy"
+            />
+            <figcaption>
+              The closed housing, with the photodiode visible through the finger
+              opening.
+            </figcaption>
+          </figure>
+        </div>
+
+        <h3>Finger channel details</h3>
+        <p class="prose">
+          I added felt inside the finger channel to give the fingertip a softer
+          surface to rest against. These close-ups show the channel before and
+          after fitting its cover.
+        </p>
+        <div class="photos">
+          <figure>
+            <FullscreenImage
+              src="/ppg-vitals-monitor/assets/enclosure-felt-uncovered.webp"
+              alt="Uncovered finger channel in the black printed enclosure, with felt lining the inside and the sensor visible at the bottom"
+              width={1200}
+              height={1600}
+              loading="lazy"
+            />
+            <figcaption>
+              The uncovered channel, lined with felt for a softer contact
+              surface.
+            </figcaption>
+          </figure>
+          <figure class="finger-cover">
+            <FullscreenImage
+              src="/ppg-vitals-monitor/assets/enclosure-finger-cover.webp"
+              alt="Black printed finger channel with its cover fitted and component wires extending from the top"
+              width={1200}
+              height={1600}
+              loading="lazy"
+            />
+            <figcaption>The finger channel with its cover fitted.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="components" aria-labelledby="components-heading">
+        <div class="sec-head">
+          <h2 id="components-heading">Components</h2>
+        </div>
+        <ul class="components-list">
+          <li>
+            <strong>TSAL6200 infrared LED.</strong> Shines infrared light
+            through the fingertip.
+          </li>
+          <li>
+            <strong>BPW34 photodiode.</strong> Converts the transmitted light
+            into a small current.
+          </li>
+          <li>
+            <strong>MCP6002 op-amps.</strong> Convert the photodiode current to
+            a voltage, amplify the pulse signal, and buffer the mid-supply
+            reference.
+          </li>
+          <li>
+            <strong>Resistors and capacitors.</strong> Set the amplifier gain
+            and filter cutoffs, and help establish the bias reference.
+          </li>
+          <li>
+            <strong>Teensy 4.0.</strong> Samples the conditioned voltage and
+            streams ADC readings over USB.
+          </li>
+        </ul>
+      </section>
+
+      <section id="references" aria-labelledby="references-heading">
+        <div class="sec-head">
+          <h2 id="references-heading">References</h2>
+        </div>
+        <ol class="refs">
+          <li>
+            Allen, J. (2007). Photoplethysmography and its application in
+            clinical physiological measurement. <i>Physiological Measurement</i>
+            , <i>28</i>(3), R1.{" "}
+            <a href="https://doi.org/10.1088/0967-3334/28/3/R01">
+              https://doi.org/10.1088/0967-3334/28/3/R01
+            </a>
+          </li>
+          <li>
+            Appel, A., &amp; Theart, R. P. (2025). Investigating the design of a
+            photoplethysmography device for vital sign monitoring.{" "}
+            <i>Sensors</i>, <i>25</i>(6), 1875.{" "}
+            <a href="https://doi.org/10.3390/s25061875">
+              https://doi.org/10.3390/s25061875
+            </a>
+          </li>
+          <li>
+            Texas Instruments. (2008).{" "}
+            <i>AN-1803 design considerations for a transimpedance amplifier</i>{" "}
+            (Application Report SNOA515A).{" "}
+            <a href="https://www.ti.com/lit/an/snoa515a/snoa515a.pdf">
+              https://www.ti.com/lit/an/snoa515a/snoa515a.pdf
+            </a>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </article>
 </BaseLayout>
 
 <style>
-    .case-study {
-        max-width: 820px;
-    }
+  .case-study {
+    max-width: 820px;
+  }
 
-    .schematic {
-        margin: 0;
-    }
-    .finger-cover :global(.image-preview) {
-        object-position: center top;
-    }
-    #software-replay {
-        scroll-margin-top: 72px;
-    }
+  .schematic {
+    margin: 0;
+  }
+  .finger-cover :global(.image-preview) {
+    object-position: center top;
+  }
+  #software-replay {
+    scroll-margin-top: 72px;
+  }
 
-    .components-list {
-        margin: 0;
-        padding-inline-start: 1.5rem;
-    }
+  .components-list {
+    margin: 0;
+    padding-inline-start: 1.5rem;
+  }
 
-    .components-list li + li {
-        margin-top: 0.5rem;
-    }
+  .components-list li + li {
+    margin-top: 0.5rem;
+  }
 
-    .project-content {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-    }
+  .project-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-    .project-intro {
-        margin-top: 2rem;
-    }
+  .project-intro {
+    margin-top: 2rem;
+  }
 
-    .project-overview {
-        display: grid;
-        gap: 1rem;
-    }
+  .project-overview {
+    display: grid;
+    gap: 1rem;
+  }
 
-    .section-nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem 1rem;
-        margin-top: 2.5rem;
-        padding-bottom: 0.75rem;
-        border-bottom: 1px solid var(--rule);
-        font-size: 0.875rem;
-    }
+  .section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-top: 2.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.875rem;
+  }
 
+  .project-gallery {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 1.5rem;
+  }
+
+  .project-gallery :global(.image-preview) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  .project-gallery :global(.layout-image .image-preview) {
+    object-fit: contain;
+    background: #031121;
+  }
+
+  .project-gallery :global(.ltspice-image .image-preview) {
+    object-fit: contain;
+    background: #bbb;
+  }
+
+  .project-summary {
+    margin-top: 1.5rem;
+    padding: 1.25rem 1rem;
+    border-radius: 6px;
+    background: var(--panel);
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+
+  .project-summary h2 {
+    font-size: 1.25rem;
+  }
+
+  .project-summary ul {
+    column-count: 2;
+    column-gap: 2rem;
+    margin: 0.75rem 0 0;
+    padding-inline-start: 1.1rem;
+  }
+
+  .project-summary li {
+    break-inside: avoid;
+  }
+
+  .project-summary li + li {
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 852px) {
     .project-gallery,
-    .project-content > .project-summary {
-        display: grid;
-        gap: 1rem;
-    }
-
-    .project-gallery {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        margin-top: 1.5rem;
-    }
-
-    .project-content > .project-summary {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        margin-top: 1.5rem;
-    }
-
-    .project-gallery :global(.image-preview) {
-        width: 100%;
-        aspect-ratio: 4 / 3;
-        border: 1px solid var(--rule);
-        border-radius: 6px;
-        object-fit: cover;
-    }
-
-    .project-gallery :global(.layout-image .image-preview) {
-        object-fit: contain;
-        background: #031121;
-    }
-
-    .project-gallery :global(.ltspice-image .image-preview) {
-        object-fit: contain;
-        background: #bbb;
-    }
-
     .project-summary {
-        border-radius: 6px;
-        background: var(--panel);
-        box-shadow: inset 0 0 0 1px var(--rule);
+      width: min(930px, calc(100vw - 4rem));
+      justify-self: center;
     }
+  }
 
-    .project-summary > div {
-        padding: 1.25rem 1rem;
-    }
-
-    .project-summary h2 {
-        font-size: 1.25rem;
-    }
-
+  @media (max-width: 720px) {
     .project-summary ul {
-        margin: 0.75rem 0 0;
-        padding-inline-start: 1.1rem;
+      column-count: 1;
     }
+  }
 
-    .project-summary li + li {
-        margin-top: 0.5rem;
+  @media (max-width: 560px) {
+    .project-gallery {
+      grid-template-columns: 1fr;
     }
-
-    @media (min-width: 852px) {
-        .project-gallery,
-        .project-summary {
-            width: min(930px, calc(100vw - 4rem));
-            justify-self: center;
-        }
-    }
-
-    @media (max-width: 720px) {
-        .project-content > .project-summary {
-            grid-template-columns: minmax(0, 1fr);
-        }
-    }
-
-    @media (max-width: 560px) {
-        .project-gallery {
-            grid-template-columns: 1fr;
-        }
-    }
+  }
 </style>

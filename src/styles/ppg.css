@@ -57,7 +57,6 @@ code, .mono { font-family: var(--font-mono); font-size: .88em; }
   font: 500 .78rem var(--font-mono); color: var(--ink-2); pointer-events: none; flex-wrap: wrap;
 }
 .scope .readout b { color: var(--pulse); font-weight: 500; }
-.caption { font-size: .86rem; color: var(--ink-2); margin-top: 10px; }
 
 .specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .specs div { padding: 16px 16px 16px 0; display: grid; gap: 6px; }
@@ -170,14 +169,6 @@ code, .mono { font-family: var(--font-mono); font-size: .88em; }
 
 /* code */
 .code-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; min-width: 0; }
-pre {
-  margin: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px;
-  font: 400 .82rem/1.6 var(--font-mono); overflow-x: auto; color: var(--ink);
-}
-pre .c { color: var(--ink-2); font-style: italic; }
-pre .k { color: var(--ir); }
-pre .h { background: var(--pulse-soft); color: var(--pulse); }
-.file { font: 500 .76rem var(--font-mono); color: var(--ink-2); margin-bottom: 8px; overflow-wrap: anywhere; }
 
 /* roadmap — a real sequence, so it is numbered */
 .phases { list-style: none; margin: 0; padding: 0; display: grid; }

@@ -28,11 +28,9 @@ function onKeydown(event, index) {
     <div id="board-panel" class="board" role="tabpanel" :aria-labelledby="`tab-${selected}`">
       <slot :name="views[selected].name" />
     </div>
-    <p class="caption"><a :href="views[selected].src">Open full-size {{ views[selected].label.toLowerCase() }} image</a></p>
   </div>
 </template>
 
 <style scoped>
 .board-tabs { display: grid; gap: 10px; min-width: 0; }
-.caption { margin-top: 0; }
 </style>
