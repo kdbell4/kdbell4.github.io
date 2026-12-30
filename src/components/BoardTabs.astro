@@ -1,0 +1,111 @@
+---
+import FullscreenImage from "./FullscreenImage.astro";
+
+interface Props {
+  id: string;
+  views: Record<string, {
+    label: string;
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  }>;
+}
+
+const { id, views } = Astro.props;
+---
+
+<fieldset class="board-tabs">
+  <legend class="visually-hidden">Board views</legend>
+  <div class="board-options">
+    {Object.entries(views).map(([name, { label, ...image }], index) => {
+      const optionId = `${id}-${name}`;
+
+      return (
+        <>
+          <input
+            class="visually-hidden"
+            type="radio"
+            name={id}
+            id={optionId}
+            value={name}
+            checked={index === 0}
+          />
+          <label for={optionId}>{label}</label>
+          <div class="board">
+            <FullscreenImage {...image} loading="lazy" />
+          </div>
+        </>
+      );
+    })}
+  </div>
+</fieldset>
+
+<style>
+  .board-tabs {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .board-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  label {
+    font: 500 .8rem var(--font-mono);
+    padding: 8px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+
+  input:checked + label {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  input:focus-visible + label {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .board {
+    display: none;
+    order: 1;
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 240px;
+    margin-top: 6px;
+    padding: 20px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+  }
+
+  input:checked + label + .board {
+    display: grid;
+  }
+
+  .board :global(.image-preview) {
+    max-height: 520px;
+    width: auto;
+  }
+</style>

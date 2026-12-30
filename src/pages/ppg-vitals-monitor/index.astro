@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import "../../styles/ppg.css";
-import BoardTabs from "../../components/BoardTabs.vue";
+import BoardTabs from "../../components/BoardTabs.astro";
 import FullscreenImage from "../../components/FullscreenImage.astro";
 import { ppgProject } from "../../data/projects";
 
@@ -82,8 +82,8 @@ const ltspiceSchematic = {
           <li>
             Designed a two-layer PCB in <b>KiCad</b> to connect my circuit to
             the photodiode. I hand-soldered the components onto the board, then
-            debugged it with a <b>function generator</b>, <b>oscilloscope</b>,
-            and a <b>multimeter</b>
+            debugged it with <b>bench test</b> tools: an oscilloscope, function
+            generator, and digital multimeter.
           </li>
           <li>
             Programmed the Teensy 4.0 microcontroller with <b>embedded C++</b>{" "}
@@ -228,24 +228,7 @@ const ltspiceSchematic = {
           ground copper pour around the routed traces and chose through-hole
           passives, DIP op-amps, and Teensy headers for hand assembly.
         </p>
-        <BoardTabs client:load views={boardViews}>
-          <FullscreenImage
-            slot="layout"
-            {...boardViews.layout}
-            loading="lazy"
-          />
-          <FullscreenImage
-            slot="schematic"
-            {...boardViews.schematic}
-            loading="lazy"
-          />
-          <FullscreenImage
-            slot="render"
-            {...boardViews.render}
-            loading="lazy"
-          />
-          <FullscreenImage slot="built" {...boardViews.built} loading="lazy" />
-        </BoardTabs>
+        <BoardTabs id="pcb-views" views={boardViews} />
 
         <h3>From the layout to the built board</h3>
         <p class="prose">
@@ -562,8 +545,7 @@ const ltspiceSchematic = {
   }
 
   @media (min-width: 852px) {
-    .project-gallery,
-    .project-summary {
+    .project-gallery {
       width: min(930px, calc(100vw - 4rem));
       justify-self: center;
     }

@@ -118,14 +118,6 @@ code, .mono { font-family: var(--font-mono); font-size: .88em; }
 .kv dd { margin: 0; }
 
 /* pcb */
-.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
-.tabs button {
-  font: 500 .8rem var(--font-mono); padding: 8px 14px; border: 1px solid var(--rule); background: transparent; color: var(--ink-2);
-  border-radius: 4px; cursor: pointer;
-}
-.tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.board { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: 240px; }
-.board .image-preview { max-height: 520px; width: auto; }
 .pcb-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
 .pcb-notes li { display: grid; gap: 4px; align-content: start; padding-top: 14px; border-top: 1px solid var(--rule); }
 .pcb-notes b { font-weight: 600; }
