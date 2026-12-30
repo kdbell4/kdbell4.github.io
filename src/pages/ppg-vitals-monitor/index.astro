@@ -27,13 +27,6 @@ const boardViews = {
         height: 860,
         alt: "Hand-soldered PCB with a Teensy 4.0, two op-amps, and through-hole passives",
     },
-    back: {
-        label: "Back",
-        src: "/ppg-vitals-monitor/assets/build-back.webp",
-        width: 1200,
-        height: 860,
-        alt: "Back of the PCB showing photodiode D1 and the solder joints",
-    },
 };
 
 const ltspiceSchematic = {
@@ -288,18 +281,12 @@ const ltspiceSchematic = {
                         {...boardViews.built}
                         loading="lazy"
                     />
-                    <FullscreenImage
-                        slot="back"
-                        {...boardViews.back}
-                        loading="lazy"
-                    />
                 </BoardTabs>
 
                 <h3>From the layout to the built board</h3>
                 <p class="prose">
                     I checked component placement in KiCad's 3D view before
-                    ordering the board and soldering it by hand. The Back view
-                    shows the underside photodiode and solder joints.
+                    ordering the board and soldering it by hand.
                 </p>
             </section>
 
