@@ -191,6 +191,24 @@ const ltspiceSchematic = {
           </li>
         </ol>
 
+        <h3 id="filter-response">Analog filter response</h3>
+        <p class="prose">
+          I used SciPy to model the gain and phase from the transimpedance
+          amplifier output to the signal sampled by the Teensy. The model
+          assumes an ideal op-amp and accounts for the final gain stage loading
+          the RC network. The response peaks at 32.0 dB at 7.33 Hz, with a
+          −3 dB passband of 0.88–61.2 Hz.
+        </p>
+        <FullscreenImage
+          src="/ppg-vitals-monitor/assets/ppg-bode.png"
+          alt="Bode plot of the analog filter, showing a band-pass gain response and phase falling from −90° toward −270°"
+          width={1620}
+          height={1170}
+          caption="Modeled voltage gain and phase from the TIA output to the filter output"
+          loading="lazy"
+          showHint
+        />
+
         <h3>LED drive and bias reference</h3>
         <div class="prose">
           <p>
